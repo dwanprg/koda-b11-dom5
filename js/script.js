@@ -40,21 +40,33 @@ const url = new URL(window.location.href)
 const keyword = url.searchParams.get("search") || ""
 const page = Number(url.searchParams.get("page")) || 1
 
-// const filtered = data.filter(item => item.toLowerCase().includes(keyword.toLowerCase()))
-
 const filtered = data.filter(item => !keyword || item.toLowerCase().split(" - ").some(part => part === keyword.toLowerCase()))
 
 const tPage = Math.ceil(filtered.length / pPage)
 const start = (page - 1) * pPage
 const pItems = filtered.slice(start, start + pPage)
 
-info.textContent = `Page: ${page} of ${tPage || 1} (Total ${filtered.length} songs)`
-
-pItems.forEach((item, index) => {
+if (filtered.length === 0) {
+  info.textContent = `Page: 0 of 0 (Total 0 songs)`
   const li = document.createElement("li")
-  li.textContent = `${start + index + 1}. ${item}`
+  li.textContent = `No results found for "${keyword}".`
+  li.classList.add("empty")
   list.appendChild(li)
-})
+} else if (page < 1 || page > tPage) {
+  info.textContent = `Page: ${page} of ${tPage} (Total ${filtered.length} songs)`
+  const li = document.createElement("li")
+  li.textContent = `Page ${page} is not available. Maximum page is ${tPage}.`
+  li.classList.add("empty")
+  list.appendChild(li)
+} else {
+  info.textContent = `Page: ${page} of ${tPage} (Total ${filtered.length} songs)`
+
+  pItems.forEach((item, index) => {
+    const li = document.createElement("li")
+    li.textContent = `${start + index + 1}. ${item}`
+    list.appendChild(li)
+  })
+}
 
 for (let x = 1; x <= tPage; x++) {
   const link = document.createElement("a")
