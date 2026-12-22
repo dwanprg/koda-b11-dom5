@@ -8,5 +8,5 @@
 ## Hasil Tampilan Form Survey
 
 <p align="center">
-  <img src="images/form-survey.gif" alt="Form Survey" width="300">
+  <img src="images/form-survey.gif" alt="Form Survey" width="400">
 </p>
