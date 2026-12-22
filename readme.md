@@ -5,8 +5,8 @@
 3. membuat paging untuk data.
 4. data yang dimunculkan setiap halaman 5 data dengan total 5 halaman (25 data).
 
-## Hasil Tampilan Form Survey
+## Hasil Tampilan Pencarian
 
 <p align="center">
-  <img src="images/form-survey.gif" alt="Form Survey" width="400">
+  <img src="images/searching.gif" alt="Searching Music" width="400">
 </p>
