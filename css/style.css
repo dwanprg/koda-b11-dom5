@@ -46,6 +46,16 @@ li:hover {
   background: lightgray;
 }
 
+li.empty {
+  text-align: center;
+  color: gray;
+  border-style: dashed;
+}
+
+li.empty:hover {
+  background: white;
+}
+
 div {
   display: flex;
   justify-content: center;
